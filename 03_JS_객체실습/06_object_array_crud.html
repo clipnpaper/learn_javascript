@@ -45,19 +45,40 @@
         //          const member = { id: nextId++, name, email, active: true };
         //          members = [...members, member];   return member;
         // ✏️ 여기에 작성
+         function addMember(name, email){
+                  if (members.some(m => m.email === email)) {
+                         console.log('추가 실패 : …');
+                         return null;
+                      }
+                 const member = { id: nextId++, name, email, active: true };
+                 members = [...members, member];
+                 return member; }
 
         // TODO 2 : function findMember(id) — return members.find(m => m.id === id) ?? null;
         // ✏️ 여기에 작성
+        function findMember(id)
+        {
+            return members.find(m => m.id === id) ?? null;
+        }
 
         // TODO 3 : function updateMember(id, changes)
         //          members = members.map(m => (m.id === id ? { ...m, ...changes } : m));
         //          return findMember(id);
         // ✏️ 여기에 작성
+        function updateMember(id, changes) {
+                  members = members.map(m => (m.id === id ? { ...m, ...changes } : m));
+                  return findMember(id);
+        }
 
         // TODO 4 : function deleteMember(id)
         //          const before = members.length;  members = members.filter(m => m.id !== id);
         //          return members.length !== before;
         // ✏️ 여기에 작성
+        function deleteMember(id) {
+                  const before = members.length;
+                  members = members.filter(m => m.id !== id);
+                  return members.length !== before;
+                }
 
         // TODO 5 : [실행]
         //          ① const added = addMember('최하은', 'haeun@test.com');  → '추가 : 4번 최하은'
@@ -71,12 +92,32 @@
         //          ⑦ 활성 회원 : members.filter(m => m.active) → '활성 회원 3명 : 이름, 이름, 이름'
         //          ⑧ console.table(members);
         // ✏️ 여기에 작성
+        const added = addMember('최하은', 'haeun@test.com');
+        console.log(JSON.stringify(members));
+        console.log(JSON.stringify(added));
+        addMember('중복회원', 'minjun@test.com');
+        const before = members;
+        const updated = updateMember(3, { name: '박도윤(복귀)', active: true });
+        console.log(JSON.stringify(before));
+        console.log(JSON.stringify(updated));
+        const result = deleteMember(2);
+         const result1 = deleteMember(99);
+        console.log(JSON.stringify(result))
+        console.log(JSON.stringify(result1));
+        console.log(JSON.stringify(members));
+        const activeMember = members.filter(m=>m.active);
+        console.log(JSON.stringify(activeMember));
+        const added2 = addMember('소용우', 'soyongwoo@test.com');
+        console.log(JSON.stringify(members)); 
 
         // 🤔 생각해 보기
         //   1) 회원을 삭제한 뒤 새 회원을 추가하면 id 는 2 가 될까 5 가 될까? 어느 쪽이 안전할까?
         //   2) members 가 회원 10만 명이라면 findMember 가 매번 find 로 찾는 방식은 어떤 점이 아쉬울까?
-        // ✏️ 1) 
-        // ✏️ 2) 
+        // ✏️ 1) 5 가 된다. nextId 는 계속 증가만 하고 삭제된 id(2)는 채우지 않는다.
+        //       2 를 재사용하면 예전에 id 2 로 남은 로그·주문 같은 기록이 새 회원을 가리키게 되어
+        //       다른 사람의 기록과 섞일 수 있다. id 는 한 번 쓰면 다시 쓰지 않아야 안전하다.
+        // ✏️ 2)find 는 처음부터 하나씩 비교하는 선형탐색(O(n))이라 10만 명이면 조회마다 느려진다.
+        //       id 를 키로 하는 Map(또는 객체) 인덱스를 만들어 O(1)로 찾도록 대체해야 한다.                                    
     </script>
 </head>
 <body>

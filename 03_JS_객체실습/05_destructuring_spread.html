@@ -39,46 +39,66 @@
             id: 'A-101',
             customer: { name: '박도윤', grade: 'VIP' },
             items: ['키보드', '마우스', '패드'],
-            total: 118000
+            total: 118000,
+            coupon: null,
         };
 
         // TODO 1 : const { id, total } = order;   console.log(id + ' / ' + total);
         // ✏️ 여기에 작성
+        const {id:orderID, total} = order;
+        console.log(orderID + ' / ' + total);
 
         // TODO 2 : const { total: amount, coupon = '없음' } = order;
         //          console.log('결제 ' + amount + ' · 쿠폰 ' + coupon);
         // ✏️ 여기에 작성
+        const {total : amount, coupon = "없음"} = order;
+        console.log('결제 ' + amount + ' · 쿠폰 ' + coupon);
 
         // TODO 3 : const { customer: { name, grade } } = order;   console.log(name + ' (' + grade + ')');
         // ✏️ 여기에 작성
+        const { customer: { name, grade } } = order;   
+        console.log(name + ' (' + grade + ')');
 
         // TODO 4 : const [first, ...others] = order.items;
         //          console.log('첫 상품 : ' + first + ' / 나머지 ' + others.length + '개');
         // ✏️ 여기에 작성
+        const [first, ...others] = order.items;
+        console.log('첫 상품 : ' + first + ' / 나머지 ' + others.length + '개');
 
         // TODO 5 : const { items, ...summary } = order;
         //          console.log('요약 속성 : ' + JSON.stringify(Object.keys(summary)));
         // ✏️ 여기에 작성
+        const { items, ...summary } = order;
+        console.log('요약 속성 : ' + JSON.stringify(Object.keys(summary)));
 
         // TODO 6 : function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) { return '[' + size + '] ' + text + ' (' + color + ')'; }
         //          console.log(createButton({ text: '저장', color: 'green' }));   console.log(createButton());
         // ✏️ 여기에 작성
+        function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) { 
+            return '[' + size + '] ' + text + ' (' + color + ')'; 
+        }
+        console.log(createButton({ text: '저장', color: 'green' }));   
+        console.log(createButton());
 
         // TODO 7 : const defaults = { theme: 'light', fontSize: 14, autosave: true };
         //          const userOptions = { fontSize: 18 };
         //          const options = { ...defaults, ...userOptions };   console.log('설정 : ' + JSON.stringify(options));
         // ✏️ 여기에 작성
-
+        const defaults = { theme: 'light', fontSize: 14, autosave: true };
+        const userOptions = { fontSize: 18 };
+        const options = {...userOptions, ...defaults };   console.log('설정 : ' + JSON.stringify(options));
         // TODO 8 : const memberName = '최하은';  const age = 24;
         //          const member = { name: memberName, age, ['is' + 'Adult']: age >= 19 };
         //          console.log('회원 : ' + JSON.stringify(member));
         // ✏️ 여기에 작성
-
+        const memberName = '최하은';  const age = 24;
+        const member = { name: memberName, age, ['is' + 'Adult']: age >= 19 };
+        console.log('회원 : ' + JSON.stringify(member));
         // 🤔 생각해 보기
         //   1) TODO 2 에서 order 에 coupon: null 이 있었다면 coupon 은 '없음' 일까 null 일까?
         //   2) 설정 병합을 { ...userOptions, ...defaults } 순서로 쓰면 결과가 어떻게 달라질까?
-        // ✏️ 1) 
-        // ✏️ 2) 
+        // ✏️ 1) null이다. 기본값은 값이 비어있을때가 아닌, undefined일때(정의되지 않았을때)만 작동된다.
+        // ✏️ 2) 앞의 인자를 순서대로 스프레드하기 때문에, userOptions의 속성들의 순서가 앞으로 내세워진다.
     </script>
 </head>
 <body>
