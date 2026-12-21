@@ -42,19 +42,7 @@
         · '클린 코드' [반납] → '반납 완료 : 클린 코드'
     =====================================================================
     -->
-    <style>
-        body { font-family: 'Malgun Gothic', sans-serif; max-width: 720px; margin: 30px auto; color: #222; }
-        form, .tools { display: flex; gap: 8px; margin-bottom: 10px; }
-        input { padding: 6px 10px; }
-        form input { flex: 1; }
-        #stats { font-weight: bold; }
-        #message { min-height: 22px; color: #1d4f91; }
-        #book-list { list-style: none; padding: 0; }
-        #book-list li { display: flex; align-items: center; gap: 10px; border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; }
-        #book-list .info { flex: 1; }
-        #book-list .author { color: #777; font-size: 13px; }
-        #book-list .borrowed { color: #b42318; font-size: 13px; }
-    </style>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
     <h1>도서 대출 관리</h1>
@@ -72,16 +60,7 @@
     <p id="message"></p>
     <ul id="book-list"></ul>
 
-    <script>
-        const STORAGE_KEY = 'library-books';
-        const SEED = [
-            { id: 1, title: '모던 자바스크립트 Deep Dive', author: '이웅모' },
-            { id: 2, title: '자바스크립트 완벽 가이드', author: '데이비드 플래너건' },
-            { id: 3, title: '클린 코드', author: '로버트 C. 마틴' },
-            { id: 4, title: '리팩터링 2판', author: '마틴 파울러' }
-        ];
-        const $ = id => document.getElementById(id);
-
+    <script src="library.js">
         // TODO 1 : class Book
         //          constructor({ id, title, author, borrower = null }) { this.id = id; … }
         //          get isBorrowed() { return this.borrower !== null; }
