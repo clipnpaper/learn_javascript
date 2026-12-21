@@ -36,17 +36,32 @@
 
         // TODO 1 : let a = 10;  let b = a;  b = 20;  console.log('a = ' + a + ', b = ' + b);
         // ✏️ 여기에 작성
+        let a = 10;
+        let b = a;
+        b = 20;
+        console.log('a = ' + a + '\nb = ' + b);
 
         // TODO 2 : const p1 = { name: '마우스', price: 29000 };  const p2 = p1;  p2.price = 0;
         //          console.log('p1.price = ' + p1.price);  console.log('p1 === p2 : ' + (p1 === p2));
         // ✏️ 여기에 작성
+        const p1 = { name: '마우스', price: 29000 };  
+        const p2 = p1;  
+        p2.price = 0;
+        console.log('p1.price = ' + p1.price);  
+        console.log('p1 === p2 : ' + (p1 === p2));
+
 
         // TODO 3 : console.log('{x:1} === {x:1} : ' + ({ x: 1 } === { x: 1 }));
         // ✏️ 여기에 작성
+        console.log('{x:1} === {x:1} : ' + ({ x: 1 } === { x: 1 }));
 
         // TODO 4 : const copy = { ...user };  copy.name = '이서연';  copy.address.city = '부산';
         //          console.log('user.name = ' + user.name + ' / user.address.city = ' + user.address.city);
         // ✏️ 여기에 작성
+        const copy = { ...user };  
+        copy.name = '이서연';  
+        copy.address.city = '부산';
+        console.log('user.name = ' + user.name + ' / user.address.city = ' + user.address.city);
 
         // TODO 5 : const deep = structuredClone(user);  deep.address.city = '대구';
         //          console.log('user.address.city = ' + user.address.city + ' / deep.address.city = ' + deep.address.city);
