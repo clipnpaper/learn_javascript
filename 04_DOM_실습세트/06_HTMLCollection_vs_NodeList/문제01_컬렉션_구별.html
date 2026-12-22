@@ -18,6 +18,17 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const collection = document.getElementsByTagName('p');
+      const nodelist = document.querySelectorAll('p');
+
+      const newP = document.createElement('p');
+      newP.textContent = '셋';
+      document.body.appendChild(newP);
+
+      console.log(collection);
+      console.log(nodelist);
+      console.log(collection.length);
+      console.log(nodelist.length);
     </script>
   </body>
 </html>
