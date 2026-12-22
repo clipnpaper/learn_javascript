@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>09-2 모든 카드의 제목 출력하기</title>
+    <!--
+      ※ 정답 파일
+      [09] querySelector() & querySelectorAll() 종합 · 문제 2 (초급)
+      모든 카드의 제목 출력하기
+
+      querySelectorAll() 로 모든 카드의 .title 글자를 한 줄씩 출력하세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <div class="card">
+      <h2 class="title">첫 번째 카드</h2>
+    </div>
+    <div class="card">
+      <h2 class="title">두 번째 카드</h2>
+    </div>
+
+    <script>
+      const titles = document.querySelectorAll(".card .title");
+      titles.forEach((el) => console.log(el.textContent));
+    </script>
+  </body>
+</html>

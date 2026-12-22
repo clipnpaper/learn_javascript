@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>10-5 보너스 – children 과 childNodes 구분</title>
+    <!--
+      ※ 정답 파일
+      [10] DOM 트리 탐색 – 부모 · 자식 · 형제 · 문제 5 (고급)
+      보너스 – children 과 childNodes 구분
+
+      .children 과 .childNodes 의 결과를 먼저 예측해 보고, 각각의 내용과 길이를 콘솔에 출력해 확인하세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="fruits">
+      <li>Apple</li>
+      <li>Banana</li>
+    </ul>
+
+    <script>
+      const ul = document.getElementById("fruits");
+
+      console.log("children:", ul.children); // HTMLCollection(2) [li, li]
+      console.log("childNodes:", ul.childNodes); // NodeList(5) [text, li, text, li, text]
+
+      console.log("children length:", ul.children.length); // 2
+      console.log("childNodes length:", ul.childNodes.length); // 5
+    </script>
+  </body>
+</html>

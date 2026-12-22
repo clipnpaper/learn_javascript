@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>13-3 replaceChild() 로 바꾸기</title>
+    <!--
+      ※ 정답 파일
+      [13] 요소 제거와 교체 · 문제 3 (중급)
+      replaceChild() 로 바꾸기
+
+      "🍌 Banana" 를 "🍊 Orange" 로 바꾸세요. 새 <li> 를 만들어 replaceChild() 를 사용합니다.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="fruits">
+      <li>🍎 Apple</li>
+      <li id="banana">🍌 Banana</li>
+    </ul>
+
+    <script>
+      const list = document.getElementById("fruits");
+      const banana = document.getElementById("banana");
+
+      const orange = document.createElement("li");
+      orange.textContent = "🍊 Orange";
+
+      list.replaceChild(orange, banana);
+    </script>
+  </body>
+</html>

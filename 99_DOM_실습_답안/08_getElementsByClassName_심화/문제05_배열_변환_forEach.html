@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>08-5 forEach 를 쓰기 위한 배열 변환</title>
+    <!--
+      ※ 정답 파일
+      [08] getElementsByClassName() 심화 · 문제 5 (고급)
+      forEach 를 쓰기 위한 배열 변환
+
+      menu-item 요소들의 글자를 forEach() 로 하나씩 콘솔에 출력하세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul>
+      <li class="menu-item">HTML</li>
+      <li class="menu-item">CSS</li>
+      <li class="menu-item">JavaScript</li>
+    </ul>
+
+    <script>
+      const items = document.getElementsByClassName("menu-item");
+      // HTMLCollection 은 forEach 사용 불가 → 배열로 변환
+      const itemsArray = Array.from(items);
+
+      itemsArray.forEach((el) => {
+        console.log(el.textContent);
+      });
+    </script>
+  </body>
+</html>

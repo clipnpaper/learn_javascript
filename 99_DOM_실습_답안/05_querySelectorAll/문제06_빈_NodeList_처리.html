@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>05-6 일치하는 요소가 없을 때 안전하게 처리</title>
+    <!--
+      ※ 정답 파일
+      [05] querySelectorAll() 기본 · 문제 6 (고급)
+      일치하는 요소가 없을 때 안전하게 처리
+
+      클래스가 none 인 요소는 없습니다. querySelectorAll(".none") 결과가 비어 있는지 확인하고, 비어 있으면 콘솔에 "선택된 요소 없음" 을 출력하세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <h2>선택자 실패 테스트</h2>
+
+    <script>
+      const noneList = document.querySelectorAll(".none");
+      if (noneList.length === 0) {
+        console.log("선택된 요소 없음");
+      } else {
+        noneList.forEach((el) => {
+          el.style.color = "blue";
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -12,32 +12,14 @@
 
       브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
     -->
-  <style>
-    body { counter-reset: num; }
-    .line { counter-increment: num; }
-    .line::before { content: counter(num) ". "; }
-  </style>
   </head>
   <body>
     <div class="line">첫 줄</div>
     <div class="line">두 번째 줄</div>
     <div class="line">세 번째 줄</div>
-    <!-- <ol>
-      <li>첫 줄</li>
-      <li>두 번째 줄</li>
-      <li>세 번째 줄</li>
-    </ol> -->
 
     <script>
       // 여기에 코드를 작성하세요
-      // const lines = document.getElementsByClassName("line");
-      // for(let i = 0; i< lines.length; i++){
-      //   lines[i].textContent = `${i+1}. ${lines[i].textContent}`;
-      // }
-      document.querySelectorAll('.line').forEach((line,index) => {
-        line.prepend(`${index+1}. `);
-      });
-      
     </script>
   </body>
 </html>

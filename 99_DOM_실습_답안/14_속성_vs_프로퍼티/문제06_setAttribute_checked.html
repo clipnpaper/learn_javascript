@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>14-6 setAttribute(&quot;checked&quot;, false) 실험</title>
+    <!--
+      ※ 정답 파일
+      [14] HTML 속성(attribute) vs DOM 프로퍼티(property) · 문제 6 (고급)
+      setAttribute("checked", false) 실험
+
+      setAttribute("checked", false) 를 실행한 뒤 getAttribute("checked") 와 checkbox.checked 를 출력하세요. 화면의 체크 상태와도 비교하고, 체크를 끄려면 어떻게 해야 하는지 주석으로 적어 보세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <input type="checkbox" id="checkMe" checked />
+    <button id="checkBtn">상태 확인</button>
+
+    <script>
+      const checkbox = document.getElementById("checkMe");
+
+      checkbox.setAttribute("checked", false);
+
+      console.log("getAttribute:", checkbox.getAttribute("checked")); // "false"
+      console.log("checkbox.checked:", checkbox.checked); // true (여전히 체크됨)
+
+      // 체크를 끄는 올바른 방법
+      // checkbox.checked = false;  또는  checkbox.removeAttribute("checked");
+    </script>
+  </body>
+</html>

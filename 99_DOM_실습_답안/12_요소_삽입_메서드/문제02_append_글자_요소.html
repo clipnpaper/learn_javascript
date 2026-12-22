@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>12-2 append() 로 글자와 요소 함께 넣기</title>
+    <!--
+      ※ 정답 파일
+      [12] insertBefore · append · insertAdjacentHTML · 문제 2 (초급)
+      append() 로 글자와 요소 함께 넣기
+
+      div#message 안에 "✅ 완료되었습니다" 라는 글자와 <span> 요소를 한 번에 넣으세요. <span> 안에는 "상세 보기" 가 들어가야 합니다.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <div id="message"></div>
+
+    <script>
+      const msg = document.getElementById("message");
+      const span = document.createElement("span");
+      span.textContent = "상세 보기";
+
+      msg.append("✅ 완료되었습니다", span);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01-6 실시간 시계</title>
+    <!--
+      [01] getElementById() 기본 선택 · 문제 6 (고급)
+      실시간 시계
+
+      페이지가 열리면 id="clock" 요소에 현재 시간을 시:분:초 형식으로 1초마다 갱신해 보여 주세요. (힌트: setInterval())
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <h1 id="clock">00:00:00</h1>
+
+    <script>
+      // 여기에 코드를 작성하세요
+      const clock = document.getElementById('clock');
+
+      function updateTime(){
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2,'0');
+        const minutes = String(now.getMinutes()).padStart(2,'0');
+        const seconds = String(now.getSeconds()).padStart(2,'0');
+        clock.textContent=`${hours}:${minutes}:${seconds}`;
+      }
+      updateTime();
+      // 1000ms(1초)마다 updateTime 함수를 반복 실행하여 시계를 실시간으로 갱신
+      // 주의: 즉시 실행하지 않고 1초 뒤부터 실행되므로, 위에서 먼저 updateTime()을 1회 호출함
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>
