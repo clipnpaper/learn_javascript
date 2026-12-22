@@ -17,6 +17,19 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const clock = document.getElementById('clock');
+
+      function updateTime(){
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2,'0');
+        const minutes = String(now.getMinutes()).padStart(2,'0');
+        const seconds = String(now.getSeconds()).padStart(2,'0');
+        clock.textContent=`${hours}:${minutes}:${seconds}`;
+      }
+      updateTime();
+      // 1000ms(1초)마다 updateTime 함수를 반복 실행하여 시계를 실시간으로 갱신
+      // 주의: 즉시 실행하지 않고 1초 뒤부터 실행되므로, 위에서 먼저 updateTime()을 1회 호출함
+      setInterval(updateTime, 1000);
     </script>
   </body>
 </html>

@@ -17,6 +17,19 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const box = document.getElementById("box");
+      box.addEventListener("mouseenter", ()=>{
+        box.style.background ="red";
+      });
+      box.addEventListener("mouseleave", ()=>{
+        box.style.background ="yellow";
+      });
+      
+      box.addEventListener("click", ()=>{
+        box.style.background ="blue";
+      });
+      
+      
     </script>
   </body>
 </html>

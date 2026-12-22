@@ -11,6 +11,12 @@
 
       브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
     -->
+      <!-- [다른 방법] JavaScript 없이 CSS :hover 만으로도 구현 가능
+      <style>
+        .highlight:hover{
+          background-color: yellow;
+        }
+      </style> -->
   </head>
   <body>
     <span class="highlight">JavaScript</span>
@@ -18,7 +24,30 @@
     <span class="highlight">HTML</span>
 
     <script>
-      // 여기에 코드를 작성하세요
+      // class="highlight" 인 모든 요소를 HTMLCollection 으로 가져옵니다.
+      // const highlights = document.getElementsByClassName("highlight");
+      
+      // for(let i = 0; i < highlights.length; i++){
+      //     // 마우스를 올리면 배경색을 노란색으로 변경
+      //     highlights[i].addEventListener('mouseover', ()=>{
+      //       highlights[i].style.backgroundColor = 'yellow';
+      //     });
+
+      //     // 마우스를 벗어나면 인라인 배경색을 제거하여 원래대로 복구
+      //     highlights[i].addEventListener('mouseout', ()=>{
+      //       highlights[i].style.backgroundColor = '';
+      //     });
+      // }
+
+      // [다른 방법] querySelectorAll + forEach 로도 같은 동작을 구현할 수 있습니다.
+      document.querySelectorAll('.highlight').forEach((highlight) =>{
+        highlight.addEventListener('mouseenter', ()=>{
+          highlight.style.backgroundColor = 'yellow';
+        });
+        highlight.addEventListener('mouseout', ()=>{
+          highlight.style.backgroundColor = '';
+        });
+      })
     </script>
   </body>
 </html>
