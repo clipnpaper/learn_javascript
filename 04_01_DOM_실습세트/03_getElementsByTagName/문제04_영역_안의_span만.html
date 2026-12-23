@@ -25,6 +25,11 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const box = document.getElementById("box");
+      const spans = box.getElementsByTagName("span");
+      for(let i = 0; i < spans.length; i++){
+        spans[i].style.color = "blue";
+      }
     </script>
   </body>
 </html>
