@@ -20,6 +20,16 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const items = document.querySelectorAll(".menu-item");
+      console.log(items);
+      console.log("초기 개수 : " + items.length);
+
+      const newItem = document.createElement("li");
+      newItem.className = "menu-item";
+      newItem.textContent = "Contact";
+      document.querySelector("ul").appendChild(newItem);
+
+      console.log("그 이후 개수 : " + document.querySelectorAll(".menu-item").length);
     </script>
   </body>
 </html>

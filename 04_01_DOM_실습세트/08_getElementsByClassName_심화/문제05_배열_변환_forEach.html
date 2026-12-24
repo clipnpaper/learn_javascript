@@ -21,6 +21,12 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const items = document.getElementsByClassName("menu-item");
+      const items_array = Array.from(items);
+      console.log(items_array);
+      items_array.forEach((item)=>{
+        console.log(item);
+      })
     </script>
   </body>
 </html>

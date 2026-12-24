@@ -19,10 +19,18 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const staticItems = document.querySelectorAll(".item");
+      staticItems.forEach((item) => {
+        const newDiv = document.createElement("div");
+        newDiv.className = "item";
+        newDiv.textContent = 'V';
+        document.body.appendChild(newDiv);
+      })
 
-
-      // 답(예측과 이유):
-      // 
+      console.log(staticItems.length);
+      console.log(document.querySelectorAll(".item").length);
+      // 답(예측과 이유): 2, 4 — querySelectorAll 의 NodeList 는 호출 시점의 스냅샷(정적)이라
+      // 요소를 추가해도 length 가 2로 유지되고, 새로 조회하면 4개다.
     </script>
   </body>
 </html>

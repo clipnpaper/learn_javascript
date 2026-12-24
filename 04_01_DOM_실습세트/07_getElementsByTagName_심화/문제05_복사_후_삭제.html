@@ -21,6 +21,10 @@
 
     <script>
       // 여기에 코드를 작성하세요
+      const list = document.getElementsByTagName("li");
+      const copy = Array.from(list);
+
+      copy.forEach((item) => item.remove())
     </script>
   </body>
 </html>
